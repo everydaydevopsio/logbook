@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "source": "example-source",
+  "window_start": "2027-01-04T00:00:00Z",
+  "window_end": "2027-01-11T00:00:00Z",
+  "coverage": "complete",
+  "expected_events": 3,
+  "events": [
+    {"id":"e1","at":"2027-01-04T00:00:00Z","session":"s1","run":"r1","project":"p1","factory":"sf-1.v1","provider":"example-agent","kind":"agent_turn","tokens":20},
+    {"id":"e2","at":"2027-01-05T00:00:00Z","session":"s1","run":"r1","project":"p1","factory":"sf-1.v1","provider":"example-agent","kind":"human_intervention"},
+    {"id":"e3","at":"2027-01-06T00:00:00Z","session":"s1","run":"r1","project":"p1","factory":"sf-1.v1","provider":"example-agent","kind":"acceptance_passed"}
+  ]
+}
