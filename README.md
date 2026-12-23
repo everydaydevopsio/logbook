@@ -4,6 +4,10 @@ A portable evidence-first review toolkit for AI software factories.
 
 Logbook measures the journey from requirements through verified deployment and operation. It records source coverage, factory versions, quality gates and missing evidence rather than treating agent activity as delivery.
 
+## Requirements and roadmap
+
+See [product requirements](REQUIREMENTS.md) for the 2027 research and acceptance baseline and [2027 roadmap](ROADMAP.md) for the gated delivery sequence. This prototype is not yet the complete research toolkit.
+
 ## Standalone prototype
 
 Go 1.25+; build a single executable using pinned TOML and pure-Go SQLite dependencies. No Python runtime or CGO required. No required Orchael, Everyday DevOps, SaaS, agent or LLM dependency. The initial prototype includes a loopback OTLP/HTTP JSON receiver, metadata-only SQLite evidence, ephemeral native agent configuration, a versioned SDLC definition, and an AI-ready analysis packet. License selection remains pending; no license grant is implied by this PR.
@@ -41,6 +45,6 @@ go vet ./...
 go build ./...
 ```
 
-The Go port replaces the unmerged Python prototype. It retains the SQLite table layout but updates the versioned configuration and pseudonymous IDs; previous prototype records remain in separate cohorts and are not automatically migrated or re-attributed. The analysis packet never claims a missing stage failed.
+This Go implementation is the proposed core. The separate [weekly-review reference prototype](https://github.com/everydaydevopsio/logbook/pull/1) supplies acceptance contracts to port into Go; Python is not a supported runtime. It retains the SQLite table layout but updates the versioned configuration and pseudonymous IDs; previous prototype records remain in separate cohorts and are not automatically migrated or re-attributed. The analysis packet never claims a missing stage failed.
 
 See [architecture and next steps](docs/architecture.md).

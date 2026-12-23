@@ -2,6 +2,8 @@
 
 Logbook owns the portable research schema, configuration, evidence inventory, analysis and exports. Instrumentation comes from any OTLP-speaking source or optional adapter. No integration can become a requirement.
 
+For the product acceptance baseline and delivery order, see [requirements](../REQUIREMENTS.md) and [roadmap](../ROADMAP.md). Architectural proposals below are not yet implemented unless explicitly stated.
+
 ## SDLC definition
 
 The versioned TOML file declares factory ID/version, stage IDs, stage display order and labels, permitted sources (not authenticated identities), expected evidence types, normally required stages, cross-cutting controls, enabled agents, accepted telemetry names, OTLP port and optional analysis command. These are research expectations, not authenticated attestations or enforced gates. A stage can be revisited, skipped, or reported out of order. Production iterations should extend the schema with conditional applicability, dependencies, explicit entry/exit criteria, artifact references, responsible roles, independent verification evidence and per-stage metric definitions. Keep schema versions distinct from factory versions. Record provider/version/model, config hashes, experiment IDs and actual work-item joins. Never infer a completed work item from an agent exit code.
