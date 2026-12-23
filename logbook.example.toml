@@ -1,6 +1,8 @@
+schema_version = 1
+
 [factory]
 id = "example"
-version = "0.1.0"
+version = "0.2.0"
 
 [otel]
 port = 4318
@@ -13,35 +15,76 @@ binary = "claude"
 [agents.codex]
 binary = "codex"
 
-[sdlc.requirements]
+# Default example follows Ballast's portable user-space SDLC. It is not a
+# runtime dependency; all stage IDs, names, orders, sources and evidence are editable.
+# Declared order is for reporting, not a mandatory workflow.
+[sdlc.intake]
+name = "Intake & Triage"
+order = 1
 sources = ["human", "jira", "github"]
 required = true
+expected_evidence = ["task_scope", "owner", "risk", "authorization"]
+
+[sdlc.requirements]
+name = "Requirements & Specification"
+order = 2
+sources = ["human", "jira", "github", "claude", "codex"]
+required = true
+expected_evidence = ["acceptance_criteria", "specification", "definition_of_done"]
+
 [sdlc.design]
-sources = ["claude", "human"]
+name = "Design & Planning"
+order = 3
+sources = ["claude", "codex", "human"]
 required = true
+expected_evidence = ["plan", "verification_plan", "architecture_decision"]
+
 [sdlc.implementation]
-sources = ["claude", "codex"]
+name = "Implementation"
+order = 4
+sources = ["claude", "codex", "human", "git"]
 required = true
-[sdlc.code_review]
-sources = ["human", "github"]
-required = true
+expected_evidence = ["branch", "change", "commit", "local_build"]
+
 [sdlc.testing]
-sources = ["github-actions", "pytest"]
+name = "Testing & Verification"
+order = 5
+sources = ["github-actions", "test-runner", "claude", "codex", "human"]
 required = true
-[sdlc.security]
-sources = ["scanner"]
+expected_evidence = ["test_results", "test_type", "coverage", "verification_gaps"]
+
+[sdlc.review]
+name = "Code Review & Pull Request"
+order = 6
+sources = ["human", "github", "claude", "codex", "review-tool"]
 required = true
-[sdlc.deployment]
-sources = ["github-actions"]
-required = true
+expected_evidence = ["pull_request", "reviewed_commit", "review_findings", "ci_checks", "merge_authorization"]
+
+[sdlc.release]
+name = "Release & Deployment"
+order = 7
+sources = ["github-actions", "deployment-tool", "human"]
+required = false
+expected_evidence = ["release_artifact", "deployment", "health_check", "rollback_plan"]
+
 [sdlc.operations]
-sources = ["otel"]
+name = "Operations & Incident Response"
+order = 8
+sources = ["otel", "incident-tool", "human"]
 required = false
-[sdlc.feedback]
-sources = ["human"]
-required = false
+expected_evidence = ["health_signals", "incident_timeline", "postmortem", "follow_up"]
+
+[sdlc.closure]
+name = "Closure & Reporting"
+order = 9
+sources = ["human", "jira", "github", "claude", "codex"]
+required = true
+expected_evidence = ["acceptance_evidence", "verification_state", "limitations", "follow_up"]
+
+# Security applies throughout, not as a separate stage.
+[controls.security]
+stages = ["*"]
+expected_evidence = ["risk_assessment", "secret_protection", "least_privilege", "security_verification", "safe_telemetry"]
 
 [analysis]
-# Optional; invokes an installed local model only when --execute is passed.
-# Select an installed model and review its network/privacy settings.
 command = ["ollama", "run", "qwen3"]

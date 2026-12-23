@@ -1,5 +1,6 @@
 .logbook/
 logbook.toml
-__pycache__/
+/logbook
+/logbook.exe
 *.sqlite*
-*.pyc
+evidence-packet.txt

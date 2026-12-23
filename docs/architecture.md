@@ -4,7 +4,15 @@ Logbook owns the portable research schema, configuration, evidence inventory, an
 
 ## SDLC definition
 
-The editable TOML file declares factory ID/version, stage IDs, permitted sources (not authenticated identities), required gates, enabled agents, accepted telemetry names, OTLP port and optional analysis command. Production iterations should extend the schema with stage dependencies, entry/exit criteria, artifact types, responsible roles, verification evidence and per-stage metric definitions. Keep schema versions distinct from factory versions. Record provider/version/model, config hashes, experiment IDs and actual work-item joins. Never infer a completed work item from an agent exit code.
+The versioned TOML file declares factory ID/version, stage IDs, stage display order and labels, permitted sources (not authenticated identities), expected evidence types, normally required stages, cross-cutting controls, enabled agents, accepted telemetry names, OTLP port and optional analysis command. These are research expectations, not authenticated attestations or enforced gates. A stage can be revisited, skipped, or reported out of order. Production iterations should extend the schema with conditional applicability, dependencies, explicit entry/exit criteria, artifact references, responsible roles, independent verification evidence and per-stage metric definitions. Keep schema versions distinct from factory versions. Record provider/version/model, config hashes, experiment IDs and actual work-item joins. Never infer a completed work item from an agent exit code.
+
+### Default SDLC profile
+
+The example aligns with Ballast's [portable user SDLC](https://github.com/everydaydevopsio/ballast/tree/main/cli/ballast/userrules/files/sdlc): intake, requirements, design, implementation, testing, review, release, operations, closure. Security is modeled as a cross-cutting control with stages = ["*"], reflecting its [security standard](https://github.com/everydaydevopsio/ballast/blob/main/cli/ballast/userrules/files/SECURITY.md). Release and operations are conditional; other stages may be skipped when appropriate. This is an independently editable example, not a Ballast dependency or a claim of Ballast compliance. Validate project-specific source mappings and acceptance evidence before using the configuration as a study protocol.
+
+## Implementation choice
+
+Go 1.25+ with a strict TOML parser and a pure-Go SQLite driver; both dependencies are pinned in go.mod and go.sum. The CLI does not need Python. Keep the metadata DB private, bind the receiver to loopback, check the exact factory and store identity before launching an agent, and emit only allowlisted signal names, numeric attributes and pseudonymous IDs. The local receiver does not authenticate remote users and is not suitable for multi-tenant production use.
 
 ## OTEL
 
