@@ -1,0 +1,5 @@
+.logbook/
+logbook.toml
+__pycache__/
+*.sqlite*
+*.pyc

@@ -1,0 +1,47 @@
+[factory]
+id = "example"
+version = "0.1.0"
+
+[otel]
+port = 4318
+metrics = ["claude_code.session.count", "claude_code.token.usage", "claude_code.cost.usage", "claude_code.active_time.total", "codex.api_request", "codex.tool.call", "codex.tool.call.duration_ms"]
+events = ["claude_code.api_request", "claude_code.tool_result", "claude_code.tool_decision", "codex.api_request", "codex.sse_event", "codex.tool_decision", "codex.tool_result", "logbook.stage"]
+spans = ["claude_code.interaction", "claude_code.llm_request", "claude_code.tool"]
+
+[agents.claude]
+binary = "claude"
+[agents.codex]
+binary = "codex"
+
+[sdlc.requirements]
+sources = ["human", "jira", "github"]
+required = true
+[sdlc.design]
+sources = ["claude", "human"]
+required = true
+[sdlc.implementation]
+sources = ["claude", "codex"]
+required = true
+[sdlc.code_review]
+sources = ["human", "github"]
+required = true
+[sdlc.testing]
+sources = ["github-actions", "pytest"]
+required = true
+[sdlc.security]
+sources = ["scanner"]
+required = true
+[sdlc.deployment]
+sources = ["github-actions"]
+required = true
+[sdlc.operations]
+sources = ["otel"]
+required = false
+[sdlc.feedback]
+sources = ["human"]
+required = false
+
+[analysis]
+# Optional; invokes an installed local model only when --execute is passed.
+# Select an installed model and review its network/privacy settings.
+command = ["ollama", "run", "qwen3"]
