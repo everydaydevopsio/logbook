@@ -1,0 +1,6 @@
+.logbook/
+logbook.toml
+/logbook
+/logbook.exe
+*.sqlite*
+evidence-packet.txt
